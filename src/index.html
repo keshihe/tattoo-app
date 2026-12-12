@@ -1697,8 +1697,8 @@
             --dark-2: #0d1924;
             --gray-900: #ecf6fb;
             --gray-700: #b3c3cd;
-            --gray-500: #8295a2;
-            --gray-400: #667985;
+            --gray-500: #9db2bf;
+            --gray-400: #8fa5b3;
             --gray-300: #354a56;
             --gray-200: #243640;
             --gray-100: #172630;
@@ -2000,6 +2000,26 @@
         .faq-item summary::-webkit-details-marker{display:none}
         .faq-item p{padding:0 16px 14px;font-size:13px;line-height:1.8;color:#A8A294;margin:0}
         .faq-heading{font-family:var(--font-serif);font-size:17px;color:#E8D9B0;margin:22px 0 12px}
+        /* 可读性修复：深色底上的文字提亮 */
+        .wechat-strip-title,.convert-title,.convert-card-title{color:#F4EFE2}
+        .wechat-strip-desc,.convert-card-desc{color:#B9C6CF;font-size:12px}
+        .wechat-strip-title{font-size:15px}
+        .convert-card-title{font-size:14px}
+        .toast{background:rgba(20,32,42,.95);color:#F4EFE2;border:1px solid rgba(212,179,106,.45);font-size:14px}
+        .topbar-phone{color:#EAD189}
+        .topbar-phone svg{stroke:#EAD189}
+        .case-badge{font-size:11px;color:#FFFFFF}
+        .case-badge-before{background:rgba(0,0,0,.72)}
+        .case-badge-after{color:#1A1405}
+        .faq-item summary{position:relative;padding-right:36px}
+        .faq-item summary::after{content:'+';position:absolute;right:16px;top:12px;color:#D4B36A;font-size:18px}
+        .faq-item[open] summary::after{content:'–'}
+        .faq-item p{color:#C9C2B2;font-size:14px}
+        .detail-section-body{font-size:14px;line-height:1.85;color:#C7D3DB}
+        .trust-desc{color:#CFC8B8;font-size:14px}
+        .modal-note{color:#B9C6CF;font-size:13px}
+        .ai-preview{display:none}
+        .ai-preview.show{display:block}
     </style>
 </head>
 <body>
@@ -2568,7 +2588,7 @@
                 </svg>
                 复制微信号
             </button>
-            <div class="modal-note">微信号已复制，打开微信搜索添加即可</div>
+            <div class="modal-note">点击上方按钮复制微信号，打开微信搜索添加即可</div>
         </div>
     </div>
 
@@ -3645,14 +3665,14 @@
 
             // Type + level
             document.getElementById('result-type').textContent = report.level.title;
-            document.getElementById('result-stars').textContent = report.level.label + ' · ' + report.level.range + ' 分';
+            document.getElementById('result-stars').textContent = report.level.label + (typeof report.totalScore === 'number' ? ' · 难度分 ' + report.totalScore + ' / 100' : ' · ' + report.level.range + ' 分');
 
             // Detail panel content
             // 1. 当前纹身小结
             const selSummary = window.TattooAnalysisCore.summarizeSelections(steps, answers);
             const summaryLines = [];
             selSummary.forEach(g => {
-                summaryLines.push('<strong>' + g.title + '：</strong>' + g.items.join('、'));
+                summaryLines.push('<strong>' + g.title.replace(/[？?]$/,'') + '：</strong>' + g.items.join('、'));
             });
             document.getElementById('detail-summary').innerHTML = summaryLines.join('<br>');
 
