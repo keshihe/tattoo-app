@@ -2022,6 +2022,11 @@
         .toast{top:auto;bottom:96px;transform:translate(-50%,0)}
         .result-level-v2{font-size:14px}
         .ai-preview.show{display:block}
+        .report-img-overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:400;display:none;flex-direction:column;align-items:center;padding:20px;overflow-y:auto}
+        .report-img-overlay.show{display:flex}
+        .report-img-overlay img{max-width:100%;border-radius:12px}
+        .report-img-tip{color:#F4EFE2;font-size:15px;margin:16px 0 4px;text-align:center;line-height:1.7}
+        .report-img-close{margin-top:16px;padding:12px 36px;border-radius:999px;border:1px solid rgba(212,179,106,.6);background:transparent;color:#EAD189;font-size:15px}
     </style>
 </head>
 <body>
@@ -3778,22 +3783,33 @@
             showToast('正在生成报告图片...');
             html2canvas(target, {
                 scale: 2,
-                backgroundColor: '#FAFAFA',
+                backgroundColor: '#081018',
                 useCORS: true,
                 logging: false
             }).then(function(canvas) {
-                const dataUrl = canvas.toDataURL('image/png');
-                const link = document.createElement('a');
-                link.download = '栩刺青-纹身评估报告.png';
-                link.href = dataUrl;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                showToast('报告图片已生成，可保存或分享给师傅');
+                canvas.toBlob(function(blob) {
+                    const dataUrl = canvas.toDataURL('image/png');
+                    // 优先用系统分享（iOS 可存到照片/发微信）
+                    if (blob && navigator.canShare) {
+                        const file = new File([blob], '栩刺青-纹身评估报告.png', { type: 'image/png' });
+                        if (navigator.canShare({ files: [file] })) {
+                            navigator.share({ files: [file], title: '栩刺青纹身评估报告' }).catch(function() {
+                                showReportImageOverlay(dataUrl);
+                            });
+                            return;
+                        }
+                    }
+                    showReportImageOverlay(dataUrl);
+                }, 'image/png');
             }).catch(function(err) {
                 console.error('报告图片生成失败:', err);
                 showToast('图片生成失败，可手动截图分享');
             });
+        }
+
+        function showReportImageOverlay(dataUrl) {
+            document.getElementById('report-img').src = dataUrl;
+            document.getElementById('report-img-overlay').classList.add('show');
         }
 
         // ==================== WeChat Modal ====================
@@ -3910,5 +3926,10 @@
             link.href = 'tel:' + PHONE_NUMBER;
         });
     </script>
+    <div class="report-img-overlay" id="report-img-overlay">
+        <div class="report-img-tip">长按图片，选择「存储到照片」即可保存<br>也可以直接长按转发给师傅</div>
+        <img id="report-img" alt="纹身评估报告">
+        <button class="report-img-close" onclick="document.getElementById('report-img-overlay').classList.remove('show')">关闭</button>
+    </div>
 </body>
 </html>
