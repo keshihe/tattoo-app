@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Run tests
+        run: node --test test/tattoo-analysis-core.test.mjs
 
       - name: Prepare deploy directory
         run: mkdir -p dist/output && cp -r src/* dist/output/
