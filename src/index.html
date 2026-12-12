@@ -1991,6 +1991,15 @@
             line-height: 1.4;
         }
 
+        .trust-card{background:linear-gradient(160deg,#1C1A16,#141414);border:1px solid rgba(201,169,97,.35);border-radius:16px;padding:20px;margin:16px 0}
+        .trust-title{font-family:var(--font-serif);font-size:18px;color:#E8D9B0;margin-bottom:8px}
+        .trust-desc{font-size:13px;line-height:1.8;color:#B8B2A4}
+        .trust-meta{margin-top:12px;padding-top:12px;border-top:1px solid rgba(201,169,97,.2);font-size:13px;line-height:1.9;color:#D8D2C4}
+        .faq-item{border:1px solid #2A2A2A;border-radius:12px;margin-bottom:10px;background:#161616}
+        .faq-item summary{padding:14px 16px;font-size:14px;color:#EDE8DC;cursor:pointer;list-style:none}
+        .faq-item summary::-webkit-details-marker{display:none}
+        .faq-item p{padding:0 16px 14px;font-size:13px;line-height:1.8;color:#A8A294;margin:0}
+        .faq-heading{font-family:var(--font-serif);font-size:17px;color:#E8D9B0;margin:22px 0 12px}
     </style>
 </head>
 <body>
@@ -2120,6 +2129,19 @@
                     </div>
                 </div>
             </div>
+
+            <div class="trust-card">
+                <div class="trust-title">栩刺青 · 南京</div>
+                <div class="trust-desc">十余年纹身清洗经验，黑色与彩色纹身清洗均是我们的专长。从评估、方案到每一次恢复跟踪，都由资深师傅亲自把关——先看清你的纹身，再谈怎么洗。</div>
+                <div class="trust-meta">📍 南京市建邺区江东中路 118 号德盈大厦<br>🚇 地铁 2 号线集庆门大街站，步行即达</div>
+            </div>
+
+            <div class="faq-heading">常见问题</div>
+            <details class="faq-item"><summary>洗纹身要多少钱？</summary><p>每个人的纹身都不一样：同样的图案，深浅、颜色、面积、部位不同，清洗难度和价格也完全不同。所以我们不报「一口价」，而是先免费看图评估，再根据你的具体情况给出准确报价，不多花冤枉钱。</p></details>
+            <details class="faq-item"><summary>要洗几次？多久能洗干净？</summary><p>取决于纹身的深浅、颜色和皮肤状态。浅色小图可能 2–3 次，深色大面积或彩色通常需要更多次，每次间隔约 6–8 周让皮肤充分恢复。先做上面的评估，能看到针对你的预估次数和周期。</p></details>
+            <details class="faq-item"><summary>彩色纹身能洗掉吗？</summary><p>可以。彩色确实比黑色更考验技术和设备，不同颜色对波长的反应不同，需要分色处理。栩刺青师傅十余年经验，黑色、彩色清洗都擅长，会先评估你的颜色构成再定方案。</p></details>
+            <details class="faq-item"><summary>洗的时候疼吗？会留疤吗？</summary><p>痛感因人而异，多数人反馈类似橡皮筋轻弹，可配合表皮麻醉缓解。规范操作加术后护理，绝大多数不会留疤；具体风险师傅会在评估时如实告知。</p></details>
+            <details class="faq-item"><summary>不在南京能先评估吗？</summary><p>可以。添加微信发一张清晰的纹身照片，师傅远程免费看图，给你次数、周期和报价的初步判断，再决定要不要到店。</p></details>
 
             <div class="wechat-strip" onclick="openWeChatModal()">
                 <div class="wechat-strip-icon">
@@ -2413,6 +2435,24 @@
                     <div class="detail-section-body" id="detail-ai-analysis"></div>
                 </div>
 
+                <!-- 价格说明 -->
+                <div class="detail-section">
+                    <div class="detail-section-header">
+                        <span class="detail-section-icon">8</span>
+                        <span class="detail-section-title">关于价格 · 一纹一价</span>
+                    </div>
+                    <div class="detail-section-body">每个人的纹身情况都不一样：即使图案相同，深浅、颜色饱和度、面积和部位不同，清洗难度与价格也完全不同。因此我们不设统一价，而是由师傅看图后，针对你的纹身给出准确报价。添加微信发送照片，即可免费获取专属报价与方案。</div>
+                </div>
+
+                <!-- 门店信息 -->
+                <div class="detail-section">
+                    <div class="detail-section-header">
+                        <span class="detail-section-icon">9</span>
+                        <span class="detail-section-title">栩刺青 · 南京</span>
+                    </div>
+                    <div class="detail-section-body">十余年纹身清洗经验，黑色、彩色清洗均擅长。<br>📍 南京市建邺区江东中路 118 号德盈大厦（地铁 2 号线集庆门大街站）<br>微信咨询：复制下方文案，添加微信后粘贴发送即可。</div>
+                </div>
+
                 <!-- 纹身照片卡片（有照片时显示） -->
                 <div class="detail-section ai-card-v2" id="ai-card">
                     <div class="detail-section-header">
@@ -2550,6 +2590,18 @@
     <script src="./tattoo-analysis-core.js"></script>
     <script>
         // ==================== Config ====================
+        // 数据统计：填入 Umami website ID 后自动启用（免费注册 umami.is）
+        const ANALYTICS_WEBSITE_ID = '';
+        if (ANALYTICS_WEBSITE_ID) {
+            const sc = document.createElement('script');
+            sc.defer = true;
+            sc.src = 'https://cloud.umami.is/script.js';
+            sc.dataset.websiteId = ANALYTICS_WEBSITE_ID;
+            document.head.appendChild(sc);
+        }
+        function trackEvent(name) {
+            try { if (window.umami) window.umami.track(name); } catch (e) {}
+        }
         const PHONE_NUMBER = '13564853397';
         const WECHAT_ID = 'DeliPoo';
 
@@ -3246,12 +3298,14 @@
 
         // ==================== Screen Navigation ====================
         function showScreen(id) {
+            trackEvent('view_' + id);
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(id).classList.add('active');
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
         function startAssessment() {
+            trackEvent('start_assessment');
             currentStep = 0;
             treatmentCount = null;
             Object.keys(answers).forEach(k => delete answers[k]);
@@ -3689,6 +3743,7 @@
         }
 
         function saveReportImage() {
+            trackEvent('save_report');
             const target = document.getElementById('report-capture');
             if (!target) return;
             if (typeof html2canvas === 'undefined') {
@@ -3721,6 +3776,7 @@
 
         // ==================== WeChat Modal ====================
         function openWeChatModal() {
+            trackEvent('open_wechat');
             document.getElementById('wechat-modal').classList.add('show');
             document.body.style.overflow = 'hidden';
         }
@@ -3732,6 +3788,7 @@
         }
 
         function copyConsultText() {
+            trackEvent('copy_consult');
             const get = function(id) {
                 const el = document.getElementById(id);
                 return el ? el.textContent.trim() : '';
