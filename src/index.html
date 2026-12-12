@@ -2,13 +2,17 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>栩刺青 Tattoo AI · 智能纹身评估系统</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="栩刺青 Tattoo AI 智能纹身评估：上传纹身照片、回答几个问题，即可获得难度等级、预计次数与周期评估，师傅一对一免费咨询。">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="栩刺青 Tattoo AI · 智能纹身评估系统">
+    <meta property="og:description" content="拍张纹身照片，师傅远程帮你评估难度、次数与周期。">
+    <meta property="og:image" content="cases/case1-after.jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0A0A'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23C9A961' font-family='serif'%3E%E6%A0%A9%3C/text%3E%3C/svg%3E">
     <style>
         /* ==================== Design Tokens ==================== */
         :root {
@@ -38,8 +42,8 @@
             --shadow-md: 0 2px 12px rgba(0,0,0,0.06);
             --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
             --shadow-gold: 0 4px 16px rgba(201,169,97,0.25);
-            --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            --font-serif: "Noto Serif SC", "Songti SC", serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+            --font-serif: "Songti SC", "STSong", "SimSun", serif;
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
         }
@@ -2069,11 +2073,11 @@
                     <div class="case-card">
                         <div class="case-compare">
                             <div class="case-img-wrap">
-                                <img src="cases/case1-before.jpg" alt="洗前">
+                                <img src="cases/case1-before.jpg" alt="洗前" loading="lazy" decoding="async">
                                 <span class="case-badge case-badge-before">洗前</span>
                             </div>
                             <div class="case-img-wrap">
-                                <img src="cases/case1-after.jpg" alt="恢复后">
+                                <img src="cases/case1-after.jpg" alt="恢复后" loading="lazy" decoding="async">
                                 <span class="case-badge case-badge-after">恢复后</span>
                             </div>
                         </div>
@@ -2085,11 +2089,11 @@
                     <div class="case-card">
                         <div class="case-compare">
                             <div class="case-img-wrap">
-                                <img src="cases/case2-before.jpg" alt="洗前">
+                                <img src="cases/case2-before.jpg" alt="洗前" loading="lazy" decoding="async">
                                 <span class="case-badge case-badge-before">洗前</span>
                             </div>
                             <div class="case-img-wrap">
-                                <img src="cases/case2-after.jpg" alt="恢复后">
+                                <img src="cases/case2-after.jpg" alt="恢复后" loading="lazy" decoding="async">
                                 <span class="case-badge case-badge-after">恢复后</span>
                             </div>
                         </div>
@@ -2101,11 +2105,11 @@
                     <div class="case-card">
                         <div class="case-compare">
                             <div class="case-img-wrap">
-                                <img src="cases/case3-before.jpg" alt="洗前">
+                                <img src="cases/case3-before.jpg" alt="洗前" loading="lazy" decoding="async">
                                 <span class="case-badge case-badge-before">洗前</span>
                             </div>
                             <div class="case-img-wrap">
-                                <img src="cases/case3-after.jpg" alt="恢复后">
+                                <img src="cases/case3-after.jpg" alt="恢复后" loading="lazy" decoding="async">
                                 <span class="case-badge case-badge-after">恢复后</span>
                             </div>
                         </div>
@@ -2146,7 +2150,7 @@
                         AI 图像分析
                     </div>
                     <h2 class="photo-title">拍张纹身照片<br>师傅远程帮你评估</h2>
-                    <p class="photo-desc">上传单张近距离纹身照片，添加微信后师傅直接查看，无需重复发图，照片仅保存在本机</p>
+                    <p class="photo-desc">上传单张近距离纹身照片会显示在评估报告里。照片仅在你的手机本地处理，不会上传；添加微信后把报告图和照片发给师傅即可</p>
                 </div>
 
                 <input type="file" id="photo-camera" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoSelect(this)">
@@ -2423,7 +2427,7 @@
                             <div class="ai-card-findings-v2">
                                 <div class="ai-finding-v2">
                                     <span class="ai-finding-label-v2">照片用途</span>
-                                    <span class="ai-finding-value-v2">已随评估保存，添加微信后师傅可直接查看，无需重复发送</span>
+                                    <span class="ai-finding-value-v2">照片仅保存在你的手机本地，未上传。添加微信后请把这张照片和评估报告一起发给师傅</span>
                                 </div>
                             </div>
                         </div>
@@ -2439,6 +2443,13 @@
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 保存评估报告图片
+            </button>
+            <button class="btn-save-report" onclick="copyConsultText()">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                复制咨询文案（加微信后粘贴发送）
             </button>
 
             <!-- 客户转化模块 -->
@@ -2498,7 +2509,7 @@
             <div class="modal-title">微信咨询</div>
             <div class="modal-subtitle">扫码加好友，师傅一对一免费评估</div>
             <div class="qr-wrap">
-                <img src="wechat-qr.jpg" alt="微信二维码">
+                <img src="wechat-qr.jpg" alt="微信二维码" loading="lazy" decoding="async">
             </div>
             <div class="wx-id-wrap">
                 <span class="wx-id-label">微信号</span>
@@ -2537,10 +2548,9 @@
 
     <script src="./tattooRules.js"></script>
     <script src="./tattoo-analysis-core.js"></script>
-    <script src="html2canvas.min.js"></script>
     <script>
         // ==================== Config ====================
-        const PHONE_NUMBER = '13800138000'; // 替换为实际电话号码
+        const PHONE_NUMBER = '13564853397';
         const WECHAT_ID = 'DeliPoo';
 
         // ==================== AI Photo Analysis ====================
@@ -3663,10 +3673,29 @@
         }
 
         // ==================== Save Report Image ====================
+        let html2canvasLoading = null;
+        function loadHtml2Canvas() {
+            if (typeof html2canvas !== 'undefined') return Promise.resolve();
+            if (!html2canvasLoading) {
+                html2canvasLoading = new Promise(function(resolve, reject) {
+                    const s = document.createElement('script');
+                    s.src = 'html2canvas.min.js';
+                    s.onload = resolve;
+                    s.onerror = function() { html2canvasLoading = null; reject(new Error('load failed')); };
+                    document.head.appendChild(s);
+                });
+            }
+            return html2canvasLoading;
+        }
+
         function saveReportImage() {
             const target = document.getElementById('report-capture');
-            if (!target || typeof html2canvas === 'undefined') {
-                showToast('图片功能加载中，请稍后再试');
+            if (!target) return;
+            if (typeof html2canvas === 'undefined') {
+                showToast('正在加载图片功能...');
+                loadHtml2Canvas().then(saveReportImage).catch(function() {
+                    showToast('图片功能加载失败，可手动截图分享');
+                });
                 return;
             }
             showToast('正在生成报告图片...');
@@ -3702,6 +3731,30 @@
             document.body.style.overflow = '';
         }
 
+        function copyConsultText() {
+            const get = function(id) {
+                const el = document.getElementById(id);
+                return el ? el.textContent.trim() : '';
+            };
+            const summaryEl = document.getElementById('detail-summary');
+            const summary = summaryEl ? summaryEl.innerText.trim() : '';
+            const lines = [
+                '师傅您好，我刚在栩刺青 Tattoo AI 做了纹身评估，想咨询一下：',
+                '评估结果：' + get('result-type') + '（' + get('result-stars') + '）',
+                '预计次数：' + get('result-sessions-big') + '，预计周期：' + get('result-timeline-big') + '，难度：' + get('result-difficulty-big')
+            ];
+            if (summary) lines.push('我的纹身情况：\n' + summary);
+            lines.push('我把纹身照片也一起发您，麻烦帮我看看具体方案和价格，谢谢！');
+            const text = lines.join('\n');
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    showToast('咨询文案已复制，加微信后粘贴发送即可');
+                }).catch(function() { fallbackCopy(text, '咨询文案已复制'); });
+            } else {
+                fallbackCopy(text, '咨询文案已复制');
+            }
+        }
+
         function copyWeChatId() {
             const text = WECHAT_ID;
             if (navigator.clipboard) {
@@ -3715,7 +3768,7 @@
             }
         }
 
-        function fallbackCopy(text) {
+        function fallbackCopy(text, successMsg) {
             const textarea = document.createElement('textarea');
             textarea.value = text;
             textarea.style.position = 'fixed';
@@ -3724,7 +3777,7 @@
             textarea.select();
             try {
                 document.execCommand('copy');
-                showToast('已复制微信号：' + text);
+                showToast(successMsg || ('已复制微信号：' + text));
             } catch (e) {
                 showToast('请手动复制：' + text);
             }
